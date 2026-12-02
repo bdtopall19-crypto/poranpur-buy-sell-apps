@@ -25,7 +25,11 @@ jobs:
           java-version: '21'
 
       - run: npm install
-
+      
+      - name: Prepare web assets
+        run: |
+          mkdir -p www
+          cp index.html style.css app.js manifest.json sw.js www/
       - run: npx cap add android
 
       - run: npx cap sync android
