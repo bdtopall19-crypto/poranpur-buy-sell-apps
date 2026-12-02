@@ -11,3 +11,15 @@ header .brand img{
   border-radius:50%;
   background:white;
 }
+header .brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+header .brand img{
+  width:62px;
+  height:62px;
+  object-fit:contain;
+  border-radius:50%;
+  background:white;
+}
