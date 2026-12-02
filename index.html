@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#173d32"><link rel="manifest" href="manifest.json">
+<title>পরানপুর ব্যবসা</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div><h1>পরানপুর</h1><p>প্রোঃ মোরশেদ আলম · 01302582736</p></div><span id="syncState">অফলাইন সংরক্ষণ চালু</span></header>
+<nav id="nav">
+<button class="active" data-page="home">হোম</button><button data-page="products">পণ্য</button><button data-page="buy">ক্রয়</button><button data-page="sell">বিক্রয়</button><button data-page="customers">কাস্টমার</button><button data-page="due">বাকি</button><button data-page="reports">রিপোর্ট</button>
+</nav>
+<main>
+<section id="home" class="page active">
+<h2>ব্যবসার সারাংশ</h2><div class="cards">
+<article><small>মোট পণ্য</small><b id="countProducts">০</b></article>
+<article><small>আজকের বিক্রয়</small><b id="todaySales">৳০</b></article>
+<article><small>মোট বাকি</small><b id="totalDue">৳০</b></article>
+<article><small>আনুমানিক লাভ</small><b id="profit">৳০</b></article></div>
+<div class="panel"><h3>দ্রুত কাজ</h3><div class="actions"><button onclick="showPage('products')">+ পণ্য যোগ</button><button onclick="showPage('buy')">+ পণ্য ক্রয়</button><button onclick="showPage('sell')">+ বিক্রয়</button><button onclick="showPage('customers')">+ কাস্টমার</button></div></div>
+<div class="panel"><h3>সাম্প্রতিক লেনদেন</h3><div id="recent">এখনো কোনো লেনদেন নেই</div></div>
+</section>
+<section id="products" class="page"><h2>প্রোডাক্ট লিস্ট</h2>
+<form id="productForm" class="panel"><input id="pname" placeholder="পণ্যের নাম" required><div class="row"><input id="pcost" type="number" min="0" step=".01" placeholder="ক্রয় মূল্য" required><input id="pprice" type="number" min="0" step=".01" placeholder="বিক্রয় মূল্য" required></div><input id="pstock" type="number" min="0" step=".01" placeholder="প্রাথমিক স্টক" value="0"><button>পণ্য সংরক্ষণ</button></form><div id="productList" class="list"></div></section>
+<section id="buy" class="page"><h2>পণ্য ক্রয় (BUY)</h2><form id="buyForm" class="panel"><select id="buyProduct" required></select><input id="buyQty" type="number" min=".01" step=".01" placeholder="পরিমাণ" required><input id="buyRate" type="number" min="0" step=".01" placeholder="প্রতি এককের ক্রয় মূল্য" required><input id="buyNote" placeholder="সাপ্লায়ার / নোট"><button>ক্রয় সংরক্ষণ</button></form></section>
+<section id="sell" class="page"><h2>পণ্য বিক্রয় (SELL)</h2><form id="sellForm" class="panel"><select id="sellProduct" required></select><select id="sellCustomer"><option value="">কাস্টমার (ঐচ্ছিক)</option></select><input id="sellQty" type="number" min=".01" step=".01" placeholder="পরিমাণ" required><input id="sellRate" type="number" min="0" step=".01" placeholder="প্রতি এককের বিক্রয় মূল্য" required><input id="sellPaid" type="number" min="0" step=".01" placeholder="জমা টাকা (না দিলে ০)" value="0"><input id="sellNote" placeholder="নোট"><button>বিক্রয় সংরক্ষণ</button></form><div id="salesList" class="list"></div></section>
+<section id="customers" class="page"><h2>কাস্টমার লিস্ট</h2><form id="customerForm" class="panel"><input id="cname" placeholder="কাস্টমারের নাম" required><input id="cphone" inputmode="tel" placeholder="মোবাইল নম্বর"><input id="caddress" placeholder="ঠিকানা"><button>কাস্টমার সংরক্ষণ</button></form><div id="customerList" class="list"></div></section>
+<section id="due" class="page"><h2>বাকি হিসাব</h2><div id="dueList" class="list"></div><form id="paymentForm" class="panel"><h3>বাকি টাকা জমা</h3><select id="payCustomer" required></select><input id="payAmount" type="number" min=".01" step=".01" placeholder="জমার পরিমাণ" required><input id="payNote" placeholder="নোট"><button>জমা সংরক্ষণ</button></form></section>
+<section id="reports" class="page"><h2>রিপোর্ট ও ব্যাকআপ</h2><div class="panel" id="reportSummary"></div><div class="actions"><button onclick="exportData()">ডাটা ব্যাকআপ ডাউনলোড</button><label class="filebtn">ব্যাকআপ ফিরিয়ে আনুন<input type="file" accept="application/json" onchange="importData(event)"></label></div><div class="panel"><h3>অনলাইন সিঙ্ক সেটআপ</h3><p>Firebase Web App-এর config নিচে বসিয়ে অনলাইন সিঙ্ক চালু করুন। সেটআপ না করা পর্যন্ত সব তথ্য এই মোবাইলে অফলাইনে থাকবে।</p><textarea id="firebaseConfig" rows="7" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}'></textarea><input id="syncEmail" type="email" placeholder="আপনার ইমেইল (ঐচ্ছিক লগইন)"><input id="syncPassword" type="password" placeholder="Firebase password"><div class="actions"><button type="button" onclick="saveFirebase()">কনফিগ সংরক্ষণ</button><button type="button" class="secondary" onclick="syncNow()">এখন সিঙ্ক করুন</button></div><p id="firebaseMsg" class="hint">Firebase config না দিলে অনলাইন সিঙ্ক হবে না।</p></div></section>
+</main>
+<footer>পরানপুর ব্যবসা ম্যানেজমেন্ট · আপনার তথ্য এই ডিভাইসে সংরক্ষিত হয়</footer>
+<script type="module" src="app.js"></script>
+</body></html>
