@@ -1,6 +1,7 @@
+
 {
   "appId": "com.morshed.paranpur",
   "appName": "পরানপুর ব্যবসা",
-  "webDir": ".",
+  "webDir": "www",
   "bundledWebRuntime": false
 }
